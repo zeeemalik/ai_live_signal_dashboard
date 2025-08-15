@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover" />
+  <title>AI Spot Signals — Live WS (iPhone)</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="icon.png">
+  <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="title">AI Spot Signals — Live WS</div>
+  <button id="refreshBtn" class="btn">Refresh</button>
+</header>
+
+<section class="metrics">
+  <div class="metric">
+    <div class="label">Fear & Greed</div>
+    <div class="value" id="fngVal">--</div>
+    <div class="sub" id="fngText">--</div>
+  </div>
+  <div class="metric">
+    <div class="label">BTC Dominance</div>
+    <div class="value" id="btcDom">--</div>
+    <div class="sub" id="ethDom">ETH: --</div>
+  </div>
+  <div class="metric">
+    <div class="label">Total Market Cap</div>
+    <div class="value" id="totalMC">--</div>
+    <div class="sub" id="totalVol">Vol 24h: --</div>
+  </div>
+  <div class="metric">
+    <div class="label">Others Dominance</div>
+    <div class="value" id="othersDom">--</div>
+    <div class="sub" id="othersMC">MC: --</div>
+  </div>
+</section>
+
+<section class="controls">
+  <div class="left">
+    <input id="symInput" placeholder="Add coin e.g. BTCUSDT" autocapitalize="characters" />
+    <button id="addBtn" class="btn">Add</button>
+    <button id="clearBtn" class="btn">Clear</button>
+  </div>
+  <div class="right small">Main updates live via WebSocket. FNG & Global refresh every 60s. Daily plan refreshes hourly.</div>
+</section>
+
+<main id="cards" class="cards"></main>
+
+<!-- Daily Trade Plan modal -->
+<div id="planModal" class="modal" aria-hidden="true">
+  <div class="modalContent">
+    <h2>Daily Trade Plan (SR Entries/Exits)</h2>
+    <p>Auto-refreshes hourly. Export CSV to save the plan.</p>
+    <table id="planTable">
+      <thead><tr><th>Coin</th><th>AI Signal</th><th>Support</th><th>Resistance</th><th>Suggested Entry</th><th>Stop Loss</th><th>TP1</th><th>TP2</th><th>Confidence</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="modalButtons">
+      <button id="exportPlan" class="btn">Export CSV</button>
+      <button id="closePlan" class="btn">Close</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div id="updated">Updated: --</div>
+  <div class="tiny">Tip: In Safari → Share → Add to Home Screen for app-like use.</div>
+</footer>
+</body>
+</html>
